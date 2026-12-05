@@ -1,0 +1,14 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Pipeline redacts PII with typed stable placeholders"
+description = "Processing a document detects local PII, resolves coreferences, redacts with typed placeholders, and returns a report with types and counts only."
+verify = "POST samples/sample.txt returns redacted text without original email/phone/ID and a report with counts only; repeated values share one placeholder."
+covers = ["E02-REQ-01", "E02-REQ-02", "E02-REQ-03", "E02-REQ-04", "E02-REQ-05", "E02-REQ-06"]
+okrs = ["OKR-2", "OKR-4"]
+invariants = ["INV-1", "INV-2", "INV-3"]
+context = ["docs/Architecture (1).md"]
+after = ["epic-core-local-pipeline-foundation"]
+hitl = false
+risk = "high"
+refine = true

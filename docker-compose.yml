@@ -1,0 +1,27 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_PATH: /app/models
+      DATA_PATH: /app/data
+      OUTPUT_PATH: /app/data/output
+      SAMPLES_PATH: /app/samples
+      ALLOW_EXTERNAL_AI: "false"
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+      - ./samples:/app/samples
+
+  ui:
+    build: .
+    command: ["streamlit", "run", "frontend/app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    ports:
+      - "8501:8501"
+    environment:
+      API_BASE: http://api:8000
+    volumes:
+      - ./frontend:/app/frontend
+    depends_on:
+      - api

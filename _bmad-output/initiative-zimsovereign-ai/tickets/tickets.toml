@@ -1,0 +1,45 @@
+# Initiative epic breakdown — build order. One [[epic]] per capability.
+
+[[epic]]
+id = 1
+slug = "epic-core-local-pipeline-foundation"
+title = "Core Local Pipeline Foundation"
+description = "FastAPI loads documents locally and returns structured JSON with metadata."
+covers = ["CAP-1"]
+okrs = ["OKR-1", "OKR-4"]
+
+[[epic]]
+id = 2
+slug = "epic-pii-detection-redaction"
+title = "PII Detection & Context-Preserving Redaction"
+description = "Hybrid local PII detection redacts with typed stable placeholders and an operator report without original values."
+covers = ["CAP-2"]
+okrs = ["OKR-2", "OKR-4"]
+after = [{ epic = 1, needs = "document loader and basic FastAPI process endpoint" }]
+
+[[epic]]
+id = 3
+slug = "epic-cleaning-structuring-output"
+title = "Cleaning, Structuring & AI-Ready Output"
+description = "Redacted text becomes cleaned, downloadable AI-ready JSON with demo samples."
+covers = ["CAP-3"]
+okrs = ["OKR-1"]
+after = [{ epic = 2, needs = "redacted text and redaction report" }]
+
+[[epic]]
+id = 4
+slug = "epic-language-indigenous"
+title = "Language Handling & Indigenous Content"
+description = "Pipeline detects English/Shona/Ndebele and preserves local terms through processing."
+covers = ["CAP-4"]
+okrs = ["OKR-3"]
+after = [{ epic = 1, needs = "pipeline and metadata language field" }]
+
+[[epic]]
+id = 5
+slug = "epic-frontend-packaging-submission"
+title = "Frontend Demo UI, Packaging & Submission"
+description = "Local demo UI, full-stack Docker Compose, README, and submission-ready GitHub path."
+covers = ["CAP-5"]
+okrs = ["OKR-1", "OKR-5"]
+after = [{ epic = 3, needs = "downloadable output and demo samples" }]

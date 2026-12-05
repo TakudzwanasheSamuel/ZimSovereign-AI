@@ -1,0 +1,15 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Local stack processes documents into structured JSON"
+description = "An operator starts the local FastAPI stack with Docker Compose and processes a supported document into structured JSON with filename, language tag, and extracted text. Unsupported types fail with a clear error."
+verify = "docker compose up brings the API up; POST a TXT sample returns JSON with filename, language, and text; an .exe upload returns a clear 4xx naming allowed types."
+covers = ["E01-REQ-01", "E01-REQ-02", "E01-REQ-03", "E01-REQ-04", "E01-REQ-05"]
+okrs = ["OKR-1", "OKR-4"]
+invariants = ["INV-1", "INV-4", "INV-5"]
+context = ["docs/Architecture (1).md"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+references = ["architecture — docs/Architecture (1).md, Backend stack and data flow"]

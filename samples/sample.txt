@@ -1,0 +1,10 @@
+Ministry of Education — Sample Institutional Record
+
+Officer: Tawanda Moyo
+Email: tawanda.moyo@example.gov.zw
+Phone: +263 77 123 4567
+National ID: 63-458921-A-12
+
+Summary:
+This sample document is used for the ZimSovereign AI local demo.
+It contains placeholder PII that later pipeline stages will redact on-premise.
